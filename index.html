@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>مطعم حزوره | الأصالة والذوق</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="apple-touch-icon" href="https://i.postimg.cc/Gtw1GVLG/Chat-GPT-Image-May-16-2026-12-12-24-AM.png">
+  <link rel="icon" href="https://i.postimg.cc/Gtw1GVLG/Chat-GPT-Image-May-16-2026-12-12-24-AM.png">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    /* ═══════════════════════════ CSS VARIABLES & RESET ═══════════════════════════ */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --teal: #0aab96;
+      --teal-dark: #078a79;
+      --teal-light: #12cdb5;
+      --brown: #4a2c1a;
+      --brown-deep: #2d1507;
+      --gold: #c8a84b;
+      --cream: #f8f2e8;
+      --white: #ffffff;
+      --text: #1e0e00;
+      --text-muted: #5a4030;
+    }
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      direction: rtl;
+      overflow-x: hidden;
+    }
+    html { scroll-behavior: smooth; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--brown-deep); }
+    ::-webkit-scrollbar-thumb { background: var(--teal); border-radius: 3px; }
+
+    /* Navbar */
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      padding: 0 1rem; height: 60px; display: flex; align-items: center;
+      justify-content: space-between; transition: all 0.4s;
+    }
+    .navbar.scrolled { background: rgba(20, 8, 0, 0.96); backdrop-filter: blur(10px); box-shadow: 0 2px 24px rgba(0,0,0,0.4); }
+    .nav-logo { display: flex; align-items: center; gap: 0.5rem; text-decoration: none; }
+    .nav-logo-img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 2px solid var(--teal); background: var(--brown); }
+    .nav-logo-text { font-family: 'Amiri', serif; font-size: 1.3rem; color: var(--white); font-weight: 700; }
+    .nav-links { display: flex; gap: 0.2rem; list-style: none; }
+    .nav-links a { color: rgba(255,255,255,0.85); text-decoration: none; font-weight: 600; padding: 0.4rem 0.7rem; border-radius: 6px; transition: 0.2s; position: relative; font-size: 0.85rem; }
+    .nav-links a::after { content: ''; position: absolute; bottom: 0; right: 50%; left: 50%; height: 2px; background: var(--teal); transition: 0.25s; }
+    .nav-links a:hover { color: var(--teal); }
+    .nav-links a:hover::after { right: 8px; left: 8px; }
+    .nav-cta { background: var(--teal); color: var(--white) !important; padding: 0.4rem 1rem !important; border-radius: 30px !important; }
+    .nav-cta::after { display: none; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span { width: 24px; height: 2px; background: var(--white); border-radius: 2px; }
+    .mobile-menu { display: none; position: fixed; inset: 60px 0 0 0; background: rgba(20, 8, 0, 0.98); z-index: 999; flex-direction: column; align-items: center; justify-content: center; gap: 2rem; }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { color: white; text-decoration: none; font-size: 1.3rem; font-weight: 600; }
+
+    /* Hero */
+    .hero { position: relative; height: 100vh; min-height: 560px; display: flex; align-items: center; justify-content: center; background: var(--brown-deep); overflow: hidden; }
+    .hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(10,171,150,0.2) 0%, transparent 70%), linear-gradient(160deg, #2d1507, #1a0a02, #0d1a18); }
+    .hero-dots { position: absolute; inset: 0; background-image: radial-gradient(circle, rgba(10,171,150,0.3) 1px, transparent 1px); background-size: 40px 40px; opacity: 0.3; }
+    .hero-ring { position: absolute; border-radius: 50%; border: 1px solid rgba(10,171,150,0.2); animation: pulse-ring 6s infinite; }
+    .hero-ring:nth-child(1) { width: 300px; height: 300px; top: 50%; left: 50%; transform: translate(-50%,-50%); }
+    .hero-ring:nth-child(2) { width: 450px; height: 450px; animation-delay: 1.5s; }
+    .hero-ring:nth-child(3) { width: 600px; height: 600px; animation-delay: 3s; }
+    @keyframes pulse-ring { 0%,100%{opacity:0.15; transform:translate(-50%,-50%) scale(1);} 50%{opacity:0.35; transform:translate(-50%,-50%) scale(1.03);} }
+    .hero-content { position: relative; z-index: 2; text-align: center; padding: 1rem; animation: fadeUp 1.2s ease; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+    .hero-badge { display: inline-flex; background: rgba(10,171,150,0.15); border: 1px solid rgba(10,171,150,0.4); color: var(--teal-light); padding: 0.3rem 1rem; border-radius: 30px; margin-bottom: 1rem; font-size: 0.75rem; }
+    .hero-logo-circle { width: 90px; height: 90px; margin: 0 auto 1rem; border-radius: 50%; border: 4px solid var(--brown); outline: 3px solid var(--teal); overflow: hidden; background: var(--teal); }
+    .hero-logo-circle img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-title { font-family: 'Amiri', serif; font-size: clamp(2.2rem, 10vw, 4rem); color: white; text-shadow: 0 4px 30px black; }
+    .hero-title span { color: var(--teal-light); }
+    .hero-tagline { color: rgba(255,255,255,0.7); max-width: 90%; margin: 0.8rem auto 2rem; line-height: 1.6; font-size: 0.9rem; }
+    .hero-actions { display: flex; gap: 0.8rem; justify-content: center; flex-wrap: wrap; }
+    .btn-primary { background: var(--teal); color: white; padding: 0.7rem 1.2rem; border-radius: 50px; font-weight: 700; text-decoration: none; display: inline-flex; gap: 0.3rem; transition: 0.2s; box-shadow: 0 4px 20px rgba(10,171,150,0.4); font-size: 0.9rem; }
+    .btn-primary:hover { background: var(--teal-dark); transform: translateY(-2px); }
+    .btn-outline { background: transparent; border: 2px solid rgba(255,255,255,0.4); color: white; padding: 0.7rem 1.2rem; border-radius: 50px; font-weight: 600; text-decoration: none; transition: 0.2s; font-size: 0.9rem; }
+    .btn-outline:hover { border-color: var(--teal); color: var(--teal); transform: translateY(-2px); }
+
+    /* Sections */
+    .section { padding: 4rem 0; }
+    .container { max-width: 100%; margin: 0 auto; padding: 0 1.2rem; }
+    .section-label { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--teal); font-size: 0.7rem; font-weight: 700; text-transform: uppercase; margin-bottom: 0.8rem; }
+    .section-label::before, .section-label::after { content: ''; width: 20px; height: 1px; background: var(--teal); }
+    .section-title { font-family: 'Amiri', serif; font-size: clamp(1.8rem, 6vw, 2.5rem); color: var(--brown-deep); margin-bottom: 0.8rem; }
+    .section-title span { color: var(--teal); }
+    .divider { width: 50px; height: 2px; background: linear-gradient(90deg, var(--teal), var(--gold)); margin: 1rem 0; border-radius: 2px; }
+
+    /* About */
+    .about { background: var(--brown-deep); }
+    .about-grid { display: grid; grid-template-columns: 1fr; gap: 2rem; align-items: center; }
+    .about-emblem { width: 180px; height: 180px; margin: 0 auto; border-radius: 50%; overflow: hidden; border: 6px solid var(--teal); box-shadow: 0 0 0 8px rgba(10,171,150,0.2); }
+    .about-emblem img { width: 100%; height: 100%; object-fit: cover; }
+    .about .section-title, .about .section-subtitle { color: white; }
+    .about .section-subtitle { color: rgba(255,255,255,0.7); font-size: 0.9rem; }
+    .about-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem; margin-top: 2rem; }
+    .stat-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(10,171,150,0.25); border-radius: 12px; padding: 1rem; text-align: center; }
+    .stat-number { font-size: 1.8rem; color: var(--teal-light); font-weight: 700; }
+    .stat-label { color: rgba(255,255,255,0.55); font-size: 0.7rem; }
+
+    /* Features */
+    .features-grid { display: grid; grid-template-columns: 1fr; gap: 1.2rem; margin-top: 2rem; }
+    .feature-card { background: white; border-radius: 20px; padding: 1.5rem; text-align: center; transition: 0.25s; border: 1px solid rgba(10,171,150,0.1); }
+    .feature-icon { width: 56px; height: 56px; background: rgba(10,171,150,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; margin: 0 auto 1rem; }
+    .feature-title { font-weight: 700; font-size: 1.1rem; margin-bottom: 0.4rem; }
+    .feature-text { font-size: 0.85rem; }
+
+    /* Menu Section (Dark) */
+    .menu-section { background: var(--brown-deep); position: relative; }
+    .menu-section .section-title { color: white; text-align: center; }
+    .menu-section .section-label { justify-content: center; }
+    .menu-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: center; margin-bottom: 2rem; }
+    .tab-btn { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: rgba(255,255,255,0.8); padding: 0.4rem 0.9rem; border-radius: 30px; cursor: pointer; font-weight: 600; transition: 0.2s; font-size: 0.75rem; }
+    .tab-btn.active, .tab-btn:hover { background: var(--teal); color: white; border-color: var(--teal); }
+    .menu-panel { display: none; animation: fadeIn 0.3s; }
+    .menu-panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .menu-category-title { font-family: 'Amiri', serif; font-size: 1.3rem; color: white; border-bottom: 1px solid rgba(10,171,150,0.4); margin: 1.5rem 0 1rem; padding-bottom: 0.3rem; display: flex; align-items: center; gap: 0.5rem; }
+    .menu-category-title::before { content: ''; width: 4px; height: 1.2rem; background: var(--teal); border-radius: 2px; }
+    .menu-grid { display: grid; grid-template-columns: 1fr; gap: 0.8rem; }
+    .menu-item { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 0.8rem 1rem; display: flex; justify-content: space-between; align-items: center; transition: 0.2s; }
+    .menu-item:hover { background: rgba(10,171,150,0.15); border-color: var(--teal); transform: translateX(-3px); }
+    .menu-item-info { flex: 1; }
+    .menu-item-name { font-weight: 700; color: white; font-size: 0.9rem; margin-bottom: 0.15rem; }
+    .menu-item-desc { font-size: 0.7rem; color: rgba(255,255,255,0.55); line-height: 1.3; }
+    .menu-item-price { font-weight: 700; color: var(--teal-light); white-space: nowrap; font-size: 0.9rem; }
+    .menu-item-price span { font-size: 0.65rem; color: rgba(255,255,255,0.4); }
+    .tax-note { text-align: center; margin-top: 2rem; color: rgba(255,255,255,0.4); font-size: 0.7rem; }
+
+    /* Testimonials & Contact */
+    .testimonials-grid { display: grid; grid-template-columns: 1fr; gap: 1.2rem; margin-top: 2rem; }
+    .testimonial-card { background: white; border-radius: 20px; padding: 1.5rem; box-shadow: 0 4px 20px rgba(0,0,0,0.05); position: relative; }
+    .testimonial-card::before { content: '"'; font-size: 4rem; color: rgba(10,171,150,0.1); position: absolute; top: 0; right: 1rem; font-family: monospace; }
+    .stars { color: var(--gold); margin-bottom: 0.5rem; font-size: 0.8rem; }
+    .testimonial-text { font-size: 0.85rem; line-height: 1.5; margin-bottom: 1rem; }
+    .testimonial-author { font-weight: 700; font-size: 0.85rem; }
+    .contact { background: var(--brown-deep); }
+    .contact-grid { display: grid; grid-template-columns: 1fr; gap: 2rem; align-items: center; }
+    .contact .section-title, .contact .section-subtitle { color: white; }
+    .contact .section-subtitle { font-size: 0.85rem; }
+    .contact-items { margin-top: 1.5rem; display: flex; flex-direction: column; gap: 0.8rem; }
+    .contact-item { display: flex; align-items: center; gap: 0.8rem; background: rgba(255,255,255,0.05); border-radius: 12px; padding: 0.8rem; text-decoration: none; transition: 0.2s; }
+    .contact-item:hover { border-color: var(--teal); background: rgba(10,171,150,0.1); }
+    .contact-icon { width: 40px; height: 40px; background: rgba(10,171,150,0.2); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
+    .contact-item-label { font-size: 0.65rem; color: rgba(255,255,255,0.5); }
+    .contact-item-value { color: white; font-weight: 600; font-size: 0.85rem; }
+    .map-container { border-radius: 16px; overflow: hidden; height: 220px; border: 2px solid rgba(10,171,150,0.3); }
+    .map-container iframe { width: 100%; height: 100%; border: 0; }
+    .social-links { display: flex; gap: 0.8rem; margin-top: 1.5rem; flex-wrap: wrap; justify-content: center; }
+    .social-btn { background: rgba(255,255,255,0.08); padding: 0.4rem 0.9rem; border-radius: 30px; color: white; text-decoration: none; font-weight: 600; transition: 0.2s; display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.8rem; }
+    .social-btn:hover { background: var(--teal); color: white; transform: translateY(-2px); }
+    footer { background: #100600; text-align: center; padding: 1.5rem; color: rgba(255,255,255,0.5); font-size: 0.7rem; }
+    .back-top { position: fixed; bottom: 1rem; left: 1rem; width: 36px; height: 36px; background: var(--teal); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; cursor: pointer; opacity: 0; transition: 0.3s; border: none; z-index: 100; font-size: 1rem; }
+    .back-top.show { opacity: 1; pointer-events: auto; }
+    .reveal { opacity: 0; transform: translateY(20px); transition: 0.6s; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* إخفاء شريط التنقل العادي على الموبايل وإظهار الهامبرغر */
+    @media (max-width: 700px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .navbar { padding: 0 1rem; }
+    }
+    /* أي تعديلات إضافية للموبايل الصغير جداً */
+    @media (max-width: 480px) {
+      .hero-tagline { font-size: 0.85rem; }
+      .btn-primary, .btn-outline { padding: 0.6rem 1rem; font-size: 0.85rem; }
+      .section { padding: 3rem 0; }
+      .container { padding: 0 1rem; }
+      .menu-category-title { font-size: 1.2rem; }
+      .menu-item-name { font-size: 0.85rem; }
+      .menu-item-price { font-size: 0.85rem; }
+      .tab-btn { font-size: 0.7rem; padding: 0.35rem 0.7rem; }
+    }
+  </style>
+</head>
+<body>
+<nav class="navbar" id="navbar">
+  <a href="#" class="nav-logo"><img src="https://i.postimg.cc/Gtw1GVLG/Chat-GPT-Image-May-16-2026-12-12-24-AM.png" class="nav-logo-img" alt="logo"><span class="nav-logo-text">حزوره</span></a>
+  <ul class="nav-links"><li><a href="#about">عن المطعم</a></li><li><a href="#menu">المنيو</a></li><li><a href="#testimonials">آراء العملاء</a></li><li><a href="#contact">تواصل معنا</a></li><li><a href="tel:0770005757" class="nav-cta">📞 احجز الآن</a></li></ul>
+  <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobile-menu" id="mobileMenu"><a href="#about" onclick="closeMobile()">عن المطعم</a><a href="#menu" onclick="closeMobile()">المنيو</a><a href="#testimonials" onclick="closeMobile()">آراء العملاء</a><a href="#contact" onclick="closeMobile()">تواصل معنا</a><a href="tel:0770005757" style="color:var(--teal)">📞 0770005757</a></div>
+
+<!-- Hero -->
+<section class="hero"><div class="hero-bg"></div><div class="hero-dots"></div><div class="hero-ring"></div><div class="hero-ring"></div><div class="hero-ring"></div>
+  <div class="hero-content"><div class="hero-badge">🍽️ البوليفارد، عمّان 🍽️</div><div class="hero-logo-circle"><img src="https://i.postimg.cc/Gtw1GVLG/Chat-GPT-Image-May-16-2026-12-12-24-AM.png" alt="حزوره"></div><h1 class="hero-title">مطعم <span>حزوره</span></h1><p class="hero-tagline">نفتخر في حزوره بأن نُعيد المذاق الشرقي القديم إلى الأذهان<br>فالأصالة والذوق يجتمعان في نكهة واحدة</p><div class="hero-actions"><a href="#menu" class="btn-primary">🍽️ تصفّح المنيو</a><a href="#contact" class="btn-outline">📍 موقعنا</a></div></div>
+  <div class="hero-scroll"><div class="scroll-arrow"></div></div>
+</section>
+
+<!-- About -->
+<section class="section about" id="about"><div class="container"><div class="about-grid"><div class="about-visual"><div class="about-emblem"><img src="https://i.postimg.cc/Gtw1GVLG/Chat-GPT-Image-May-16-2026-12-12-24-AM.png" alt="حزوره"></div></div><div class="about-text reveal"><div class="section-label">من نحن</div><h2 class="section-title">تجربة <span>شرقية</span> أصيلة</h2><div class="divider"></div><p class="section-subtitle">في مطعم حزوره نؤمن بأن الطعام ليس مجرد وجبة، بل هو تجربة تجمع بين الأصالة العربية والإبداع الحديث. نقدّم أشهى الأطباق من مشاويل وفخارات وأكلات عربية أصيلة، مع لمسة فنية متميزة.</p><div class="about-stats"><div class="stat-card"><div class="stat-number">+50</div><div class="stat-label">طبق أصيل</div></div><div class="stat-card"><div class="stat-number">⭐ 4.8</div><div class="stat-label">تقييم العملاء</div></div><div class="stat-card"><div class="stat-number">+8K</div><div class="stat-label">متابع سعيد</div></div></div></div></div></div></section>
+
+<!-- Features -->
+<section class="section features"><div class="container"><div style="text-align:center" class="reveal"><div class="section-label">لماذا حزوره</div><h2 class="section-title">ما يجعلنا <span>مميزين</span></h2><div class="divider" style="margin:0.8rem auto"></div></div><div class="features-grid"><div class="feature-card reveal"><div class="feature-icon">🌿</div><div class="feature-title">مكوّنات طازجة</div><p class="feature-text">أجود المواد الطازجة يومياً</p></div><div class="feature-card reveal"><div class="feature-icon">👨‍🍳</div><div class="feature-title">طهاة محترفون</div><p class="feature-text">وصفات الجدات بأسلوب عصري</p></div><div class="feature-card reveal"><div class="feature-icon">🏺</div><div class="feature-title">فخارات شرقية</div><p class="feature-text">نكهة أصلية محفوظة بالفخار</p></div><div class="feature-card reveal"><div class="feature-icon">✨</div><div class="feature-title">أجواء مميزة</div><p class="feature-text">في قلب البوليفارد</p></div></div></div></section>
+
+<!-- ========== MENU SECTION (FULL CONTENT FROM IMAGES) ========== -->
+<section class="section menu-section" id="menu"><div class="container"><div class="menu-header reveal"><div class="section-label">قائمة الطعام</div><h2 class="section-title"> <span>Menu</span></h2><div class="divider" style="margin:0.8rem auto"></div></div>
+<div class="menu-tabs" id="menuTabs">
+  <button class="tab-btn active" data-tab="cold-apps">🥗 المقبلات الباردة</button>
+  <button class="tab-btn" data-tab="hot-apps">🔥 المقبلات الساخنة</button>
+  <button class="tab-btn" data-tab="fakharat">🏺 الفخارات</button>
+  <button class="tab-btn" data-tab="sajiyat">🍳 صاجيات</button>
+  <button class="tab-btn" data-tab="main">🍖 الأطباق الرئيسية</button>
+  <button class="tab-btn" data-tab="arabic">🫕 الركن العربي</button>
+  <button class="tab-btn" data-tab="pasta">🍝 الباستا</button>
+  <button class="tab-btn" data-tab="pizza">🍕 البيتزا</button>
+  <button class="tab-btn" data-tab="mshawi">🍢 المشاوي</button>
+  <button class="tab-btn" data-tab="sandwiches">🥙 الساندويشات</button>
+  <button class="tab-btn" data-tab="sweets">🍮 الحلويات</button>
+  <button class="tab-btn" data-tab="drinks">☕ المشروبات</button>
+</div>
+
+<!-- Panel 1: مقبلات باردة -->
+<div class="menu-panel active" id="tab-cold-apps"><div class="menu-category-title">المقبلات الباردة</div><div class="menu-grid">
+  <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">حمص</div></div><div class="menu-item-price">2.90 <span>د.أ</span></div></div>
+  <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">حمص باللحمة</div></div><div class="menu-item-price">4.25 <span>د.أ</span></div></div>
+  <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">فتوش</div></div><div class="menu-item-price">4.90 <span>د.أ</span></div></div>
+  <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">تبولة</div></div><div class="menu-item-price">3.90 <span>د.أ</span></div></div>
+  <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">متبل باذنجان</div></div><div class="menu-item-price">3.25 <span>د.أ</span></div></div>
+  <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">ورق عنب</div></div><div class="menu-item-price">3.95 <span>د.أ</span></div></div>
+  <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">حمص افوكادو</div></div><div class="menu-item-price">4.25 <span>د.أ</span></div></div>
+  <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">باذنجان اصفهاني</div></div><div class="menu-item-price">4.50 <span>د.أ</span></div></div>
+</div><div class="menu-category-title">أطباق جانبية</div><div class="menu-grid"><div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">بطاطا مقلية</div></div><div class="menu-item-price">2.75 <span>د.أ</span></div></div><div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">أرز</div></div><div class="menu-item-price">3.00 <span>د.أ</span></div></div></div></div>
+
+<!-- Panel 2: مقبلات ساخنة -->
+<div class="menu-panel" id="tab-hot-apps"><div class="menu-category-title">المقبلات الساخنة</div><div class="menu-grid">
+  <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">دايتمت جمبري / دجاج</div><div class="menu-item-desc">جمبري أو دجاج مقلي مع الصلصة الحارة والبصل الأخضر</div></div><div class="menu-item-price">7.25 <span>د.أ</span></div></div>
+  <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">حلوم كرانشي</div><div class="menu-item-desc">حلوم مقلي بالبقسماط مع صوص للتبات</div></div><div class="menu-item-price">5.50 <span>د.أ</span></div></div>
+  <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">عُطلة الدجاج</div><div class="menu-item-desc">كريات الدجاج المجمعة بالجبنة تقدم مع الصلصة الحارة</div></div><div class="menu-item-price">5.75 <span>د.أ</span></div></div>
+  <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">كبه مقليه</div><div class="menu-item-desc">كبة مقلية بالطريقة الحلبية</div></div><div class="menu-item-price">4.90 <span>د.أ</span></div></div>
+  <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">مسخن دجاج</div><div class="menu-item-desc">تلقط الخبز العربي بخلطة المسخن من الدجاج والبصل والسماق</div></div><div class="menu-item-price">5.10 <span>د.أ</span></div></div>
+  <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">ناشوز</div><div class="menu-item-desc">شيبس، شقف، لحم مفحم، جبنة أفوكادو، شيدر، صلصة مكسيكية</div></div><div class="menu-item-price">6.90 <span>د.أ</span></div></div>
+  <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">شبلي فرايز</div><div class="menu-item-desc">بطاطا، لحم مفروم، جبنة شيدر، صوص هلبيني ورانش</div></div><div class="menu-item-price">6.50 <span>د.أ</span></div></div>
+  <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">موزريلا لولي بار</div><div class="menu-item-desc">موزريلا مقلية، صوص حزوره</div></div><div class="menu-item-price">5.75 <span>د.أ</span></div></div>
+  <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">دجاج العسل بالسمسم</div><div class="menu-item-desc">قطع دجاج مع صوص العسل والسمسم والخضار</div></div><div class="menu-item-price">6.75 <span>د.أ</span></div></div>
+  <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">تلاز مكس - فستق حلبي - لوز</div><div class="menu-item-desc">صدر دجاج مقلي مع البطاطا والصوص</div></div><div class="menu-item-price">6.50 <span>د.أ</span></div></div>
+</div></div>
+
+<!-- Panel 3: فخارات -->
+<div class="menu-panel" id="tab-fakharat"><div class="menu-category-title">الفخارات</div><div class="menu-grid">
+  <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">فخارة فريكه مع الفطر والكريما</div><div class="menu-item-desc">فريكة تقدم مع الفطر الطازج والكريما وجبنة البارميزان</div></div><div class="menu-item-price">6.90 <span>د.أ</span></div></div>
+  <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">فخارة دجاج بالكريمة والفطر</div><div class="menu-item-desc">صدر دجاج بخلطة خاصة مع صلصة الفطر والكريمة</div></div><div class="menu-item-price">7.25 <span>د.أ</span></div></div>
+  <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">فخارة حزورة الخاصة</div><div class="menu-item-desc">لحم ضأن مطهو مع الخضار وصلصة الشيف</div></div><div class="menu-item-price">8.25 <span>د.أ</span></div></div>
+  <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">فخارة جمبري</div><div class="menu-item-desc">جمبري مع صلصة الأعشاب والفطر والبصل والفلفل الألوان</div></div><div class="menu-item-price">8.50 <span>د.أ</span></div></div>
+  <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">فخارة موزات مع الخضار</div><div class="menu-item-desc">موزات لحم ضأن مشوية تقدم مع الأرز</div></div><div class="menu-item-price">16.50 <span>د.أ</span></div></div>
+  <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">فخارة ثمار البحر</div><div class="menu-item-desc">جمبري، سالمون، محار، هامور مع صلصة البندورة والكريما وخضار مشكلة</div></div><div class="menu-item-price">11.75 <span>د.أ</span></div></div>
+  <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">فخارة بطاطا حاره</div><div class="menu-item-desc">كرات البطاطا مع الصلصة الحارة والكريما</div></div><div class="menu-item-price">6.50 <span>د.أ</span></div></div>
+</div></div>
+
+<!-- Panel 4: صاجيات -->
+<div class="menu-panel" id="tab-sajiyat"><div class="menu-category-title">صاجيات حزوره</div><div class="menu-grid">
+  <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">صاجية كفتة (طحينية أو بندوره)</div><div class="menu-item-desc">لحم ضأن مفروم مع البصل والبقدونس، تقدم مع الطحينية أو البندورة</div></div><div class="menu-item-price">7.25 <span>د.أ</span></div></div>
+  <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">صاجية كبدة</div><div class="menu-item-desc">كبدة الدجاج مع البصل والبهارات وجبن الليمون حسب الرغبة</div></div><div class="menu-item-price">6.90 <span>د.أ</span></div></div>
+  <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">صاجية فاهيتا</div><div class="menu-item-desc">شرائح دجاج مع الخضار الطازجة، جبنة الشيدر، خبز التورتيا والصوصات</div></div><div class="menu-item-price">7.90 <span>د.أ</span></div></div>
+  <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">صاجية حزوره</div><div class="menu-item-desc">شرائح لحم تندر مع البندورة المحمرة والفطر والكريما</div></div><div class="menu-item-price">11.50 <span>د.أ</span></div></div>
+</div></div>
+
+<!-- Panel 5: الأطباق الرئيسية (لحوم، دجاج، بحر) -->
+<div class="menu-panel" id="tab-main">
+  <div class="menu-category-title">ركن اللحوم</div><div class="menu-grid">
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">تندرلوين ستيك</div><div class="menu-item-desc">لحم مشوي يقدم مع الخضار والبطاطا وصوص الفطر</div></div><div class="menu-item-price">16.50 <span>د.أ</span></div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">ولينجتون ستيك</div><div class="menu-item-desc">فيليه لحم مشوي ومخبوز بعجينة المالفية مع الخضار والبطاطا المهروسة</div></div><div class="menu-item-price">17.50 <span>د.أ</span></div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">حزورة ستيك</div><div class="menu-item-desc">روبيان لحم مشوي ومحشي بالفطر والموزريلا مع صلصة الكريما</div></div><div class="menu-item-price">16.50 <span>د.أ</span></div></div>
+  </div>
+  <div class="menu-category-title">ركن الدجاج</div><div class="menu-grid">
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">جاج حزوره</div><div class="menu-item-desc">صدر دجاج مشوي مع صوص حزوره الخاص والخضار المشوية والبطاطا المهروسة</div></div><div class="menu-item-price">12.75 <span>د.أ</span></div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">دجاج ميلانو</div><div class="menu-item-desc">صدر دجاج مقلي، جبنة بارميزان، بندورة طازجة مع الخضار والبطاطا</div></div><div class="menu-item-price">12.75 <span>د.أ</span></div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">دجاج تندوري</div><div class="menu-item-desc">فيليه دجاج مع بهارات هندية، يقدم مع الأرز والخضار</div></div><div class="menu-item-price">13.25 <span>د.أ</span></div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">دجاج بالزعتر البري</div><div class="menu-item-desc">دجاج مشوي مع الزعتر والسماق والزيتون، مع الأرز البري</div></div><div class="menu-item-price">12.75 <span>د.أ</span></div></div>
+  </div>
+  <div class="menu-category-title">ركن ثمار البحر</div><div class="menu-grid">
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">هامور مشوي</div><div class="menu-item-desc">فيليه هامور مشوي مع الخضار وصلصة الكبار بالكريمة</div></div><div class="menu-item-price">11.90 <span>د.أ</span></div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">سالمون مشوي</div><div class="menu-item-desc">فيليه سالمون مع الخضار وصلصة الريحان</div></div><div class="menu-item-price">14.00 <span>د.أ</span></div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">بابا ثمار البحر</div><div class="menu-item-desc">أرز يقدم مع جمبري، سالمون، هامور ومحار</div></div><div class="menu-item-price">12.75 <span>د.أ</span></div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">فيش أند شيبس بالعربي</div><div class="menu-item-desc">سمك مقلي بالبهارات العربية مع شرائح البطاطا</div></div><div class="menu-item-price">13.75 <span>د.أ</span></div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">جمبري بالأناناس</div><div class="menu-item-desc">جمبري مشوي مع الأناناس والأعشاب والخضار وصوص الحمضيات</div></div><div class="menu-item-price">13.75 <span>د.أ</span></div></div>
+  </div>
+</div>
+
+<!-- Panel 6: الركن العربي -->
+<div class="menu-panel" id="tab-arabic"><div class="menu-category-title">الركن العربي</div><div class="menu-grid">
+  <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">منسف باللحم</div><div class="menu-item-desc">لحم ضأن، أرز، جميد، مكسرات</div></div><div class="menu-item-price">14.85 <span>د.أ</span></div></div>
+  <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">مقلوبة الدجاج</div><div class="menu-item-desc">أرز مع دجاج وخضار (زهرة، باذنجان، بطاطا) وسلطة عربية ورائب</div></div><div class="menu-item-price">12.50 <span>د.أ</span></div></div>
+  <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">فوزي اللحم</div><div class="menu-item-desc">لحم موزات مع ثلاث أنواع من الأرز وصلصة الخضار</div></div><div class="menu-item-price">15.50 <span>د.أ</span></div></div>
+  <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">كبة لبنية</div><div class="menu-item-desc">كبة مقلية مع صوص اللبن والأرز الأبيض والمكسرات</div></div><div class="menu-item-price">12.25 <span>د.أ</span></div></div>
+  <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">قدرة اللحم</div><div class="menu-item-desc">أرز مبهر مع لحم وحمص، يقدم مع اللبن والسلطة</div></div><div class="menu-item-price">16.50 <span>د.أ</span></div></div>
+  <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">شيخ المحشي</div><div class="menu-item-desc">كوسا محشوة باللحم مع صوص اللحم والأرز</div></div><div class="menu-item-price">14.00 <span>د.أ</span></div></div>
+</div><div class="menu-category-title">الحلويات العربية</div><div class="menu-grid">
+  <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">كنافة ناعمة / خشنة</div></div><div class="menu-item-price">5.30 <span>د.أ</span></div></div>
+  <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">أم علي بالمكسرات</div></div><div class="menu-item-price">5.70 <span>د.أ</span></div></div>
+  <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">عتملية بالأيس كريم</div></div><div class="menu-item-price">5.75 <span>د.أ</span></div></div>
+</div></div>
+
+<!-- Panel 7: باستا -->
+<div class="menu-panel" id="tab-pasta"><div class="menu-category-title">الباستا</div><div class="menu-grid">
+  <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">فتوشيني الفريدو</div><div class="menu-item-desc">فتوشيني مع الفطر وصلصة البارميزان</div></div><div class="menu-item-price">6.90 <span>د.أ</span></div></div>
+  <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">بينا روزي</div><div class="menu-item-desc">بينا مع الكريما والبندورة والريحان وجبنة بارميزان</div></div><div class="menu-item-price">6.25 <span>د.أ</span></div></div>
+  <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">لازانيا</div><div class="menu-item-desc">طبقات لازانيا بالبشاميل واللحم المفروم والزعتر البري</div></div><div class="menu-item-price">7.25 <span>د.أ</span></div></div>
+  <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">بينا حزوره الخاصة</div><div class="menu-item-desc">بينا مع الدجاج والفطر والبندورة وصلصة الشيف</div></div><div class="menu-item-price">7.10 <span>د.أ</span></div></div>
+  <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">سباغيتي كرات اللحم</div><div class="menu-item-desc">سباغيتي مع كرات اللحم وصلصة البندورة</div></div><div class="menu-item-price">6.90 <span>د.أ</span></div></div>
+</div></div>
+
+<!-- Panel 8: بيتزا -->
+<div class="menu-panel" id="tab-pizza"><div class="menu-category-title">البيتزا</div><div class="menu-grid">
+  <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">مارغاريتا</div><div class="menu-item-desc">صلصة البندورة، ريحان، جبنة موزريلا</div></div><div class="menu-item-price">6.25 <span>د.أ</span></div></div>
+  <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">بيروني</div><div class="menu-item-desc">صلصة البندورة، بيبروني، زيتون، أوريغانو</div></div><div class="menu-item-price">7.50 <span>د.أ</span></div></div>
+  <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">الفريدو</div><div class="menu-item-desc">صوص كريمة، دجاج مشوي، فطر، جبنة موزريلا</div></div><div class="menu-item-price">7.90 <span>د.أ</span></div></div>
+  <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">دجاج توسكانا</div><div class="menu-item-desc">دجاج، جبنة، بندورة، زيتون، صلصة بيستو</div></div><div class="menu-item-price">7.85 <span>د.أ</span></div></div>
+  <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">شاورما</div><div class="menu-item-desc">دجاج شاورما، بصل، مخلل، زيتون، صلصة الشيف</div></div><div class="menu-item-price">7.25 <span>د.أ</span></div></div>
+  <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">كريسبي دجاج</div><div class="menu-item-desc">دجاج مقرمش، تارت، جبنة، فطر، زيتون</div></div><div class="menu-item-price">7.80 <span>د.أ</span></div></div>
+  <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">خضار</div><div class="menu-item-desc">خضار مشوية، جبنة موزريلا، صوص البندورة</div></div><div class="menu-item-price">6.50 <span>د.أ</span></div></div>
+  <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">سوبر سوبريم</div><div class="menu-item-desc">فطر، زيتون، فلفل، سلامي، جبنة موزريلا</div></div><div class="menu-item-price">7.80 <span>د.أ</span></div></div>
+</div></div>
+
+<!-- Panel 9: مشاوي -->
+<div class="menu-panel" id="tab-mshawi"><div class="menu-category-title">المشاوي</div><div class="menu-grid">
+  <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">مشاوي مشكلة</div><div class="menu-item-desc">شيش طاووق، كباب، شقف، عرايس، خضار مشوي</div></div><div class="menu-item-price">14.50 <span>د.أ</span></div></div>
+  <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">كباب حزوره</div><div class="menu-item-desc">لحم ضأن بالخلطة الخاصة مع الخضار المشوية</div></div><div class="menu-item-price">11.25 <span>د.أ</span></div></div>
+  <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">كباب بالتين</div><div class="menu-item-desc">لحم مفروم مع التين، يقدم مع الخبز المقرمش واللوز</div></div><div class="menu-item-price">11.75 <span>د.أ</span></div></div>
+  <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">شقف</div><div class="menu-item-desc">قطع لحم مشوية مع الخلطة الخاصة والخضار</div></div><div class="menu-item-price">12.75 <span>د.أ</span></div></div>
+  <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">ريش</div><div class="menu-item-desc">ريش الضأن المشوي بخلطة الشيف</div></div><div class="menu-item-price">13.25 <span>د.أ</span></div></div>
+  <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">شيش طاووق</div><div class="menu-item-desc">قطع دجاج مشوي مع الطوابيل الخاصة والخضار</div></div><div class="menu-item-price">10.75 <span>د.أ</span></div></div>
+  <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">دجاج مشوي</div><div class="menu-item-desc">نصف دجاج مسحب مع الخضار والبهارات</div></div><div class="menu-item-price">12.75 <span>د.أ</span></div></div>
+  <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">عرايس</div><div class="menu-item-desc">لحم مفروم مع الخضار بالخبز المشوي</div></div><div class="menu-item-price">6.75 <span>د.أ</span></div></div>
+  <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">كباب تركي</div><div class="menu-item-desc">كباب مع تشكيلة الخضار والحلوم المشوية</div></div><div class="menu-item-price">12.75 <span>د.أ</span></div></div>
+</div></div>
+
+<!-- Panel 10: ساندويشات -->
+<div class="menu-panel" id="tab-sandwiches"><div class="menu-category-title">الساندويشات</div><p style="color:rgba(255,255,255,0.5); font-size:0.7rem">جميع الساندويشات تقدم مع البطاطا والصوصات الخاصة</p><div class="menu-grid">
+  <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">أفوكادو ستيك</div><div class="menu-item-desc">لحم مدخن، فطر، جبنة موزريلا، بصل، شرائح أفوكادو</div></div><div class="menu-item-price">7.50 <span>د.أ</span></div></div>
+  <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">دجاج كيجن</div><div class="menu-item-desc">صدر دجاج مشوي ببهارات الكيجن، خس، بندورة، جبنة</div></div><div class="menu-item-price">6.90 <span>د.أ</span></div></div>
+  <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">دجاج البافالو</div><div class="menu-item-desc">دجاج مقلي مع صلصة البافالو، فلفل، جبنة شيدر</div></div><div class="menu-item-price">6.90 <span>د.أ</span></div></div>
+  <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">شاورما دجاج</div><div class="menu-item-desc">صدر دجاج مشوي على الصاج مع البهارات</div></div><div class="menu-item-price">6.25 <span>د.أ</span></div></div>
+  <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">دجاج رويال</div><div class="menu-item-desc">صدر دجاج مقرمش، جبنة شيدر، خس، مخلل، صوص حزوره</div></div><div class="menu-item-price">7.60 <span>د.أ</span></div></div>
+  <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">برجر حزوره</div><div class="menu-item-desc">لحم بقر مشوي مع الجبن المدخن والفطر والبصل المكرمل</div></div><div class="menu-item-price">8.00 <span>د.أ</span></div></div>
+  <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">إنشيلادا دجاج</div><div class="menu-item-desc">قطع دجاج، فلفل حلو، ذرة، جبنة مكس، صوص خاص</div></div><div class="menu-item-price">8.50 <span>د.أ</span></div></div>
+  <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">حلوم مشوي</div><div class="menu-item-desc">حلوم مشوي مع خبز التورتيا والخضار وصوص الزيتون</div></div><div class="menu-item-price">6.25 <span>د.أ</span></div></div>
+</div></div>
+
+<!-- Panel 11: حلويات وأيس كريم -->
+<div class="menu-panel" id="tab-sweets"><div class="menu-category-title">الحلويات</div><div class="menu-grid"><div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">كنافة ناعمة / خشنة</div></div><div class="menu-item-price">5.30 <span>د.أ</span></div></div><div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">أم علي بالمكسرات</div></div><div class="menu-item-price">5.70 <span>د.أ</span></div></div><div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">عتملية بالأيس كريم</div></div><div class="menu-item-price">5.75 <span>د.أ</span></div></div></div>
+<div class="menu-category-title">أيس كريم</div><div class="menu-grid"><div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">عربية</div></div><div class="menu-item-price">4.25</div></div><div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">فانيلا</div></div><div class="menu-item-price">4.25</div></div><div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">فراولة</div></div><div class="menu-item-price">4.25</div></div><div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">شوكليت</div></div><div class="menu-item-price">4.25</div></div><div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">أوريو</div></div><div class="menu-item-price">4.25</div></div><div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">سنيكرز</div></div><div class="menu-item-price">4.25</div></div><div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">تشيز كيك</div></div><div class="menu-item-price">4.25</div></div><div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">كروكان</div></div><div class="menu-item-price">4.25</div></div></div></div>
+
+<!-- Panel 12: مشروبات (شاملة كل شيء من الصور) -->
+<div class="menu-panel" id="tab-drinks">
+  <div class="menu-category-title">عصائر طبيعية</div><div class="menu-grid">
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">برتقال</div></div><div class="menu-item-price">3.85 <span>د.أ</span></div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">ليمون</div></div><div class="menu-item-price">3.75 <span>د.أ</span></div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">ليمون مع نعناع</div></div><div class="menu-item-price">3.80 <span>د.أ</span></div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">فراولة</div></div><div class="menu-item-price">4.25 <span>د.أ</span></div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">أناناس</div></div><div class="menu-item-price">4.75 <span>د.أ</span></div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">مانجا</div></div><div class="menu-item-price">4.20 <span>د.أ</span></div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">عصير صحي (تفاح - خيار - نعناع - ليمون - زنجبيل)</div></div><div class="menu-item-price">4.75 <span>د.أ</span></div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">عصير صحي (تفاح - جرجير)</div></div><div class="menu-item-price">4.75 <span>د.أ</span></div></div>
+  </div>
+  <div class="menu-category-title">كوكتيل</div><div class="menu-grid">
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">كوكتيل حزوره</div><div class="menu-item-desc">أناناس، أفوكادو، آيس كريم فانيلا، موز، كريمة</div></div><div class="menu-item-price">5.95 <span>د.أ</span></div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">تروبيكل</div><div class="menu-item-desc">موز، بتشن فروت، آيس كريم فانيلا، بلوبيري</div></div><div class="menu-item-price">5.25 <span>د.أ</span></div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">موز بالحليب</div><div class="menu-item-desc">موز، فراولة، حليب</div></div><div class="menu-item-price">4.75 <span>د.أ</span></div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">أفوكادو بالعسل</div><div class="menu-item-desc">أفوكادو، مكسرات، قشطة</div></div><div class="menu-item-price">5.90 <span>د.أ</span></div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">سلطة الفواكه</div><div class="menu-item-desc">فواكه موسمية مع الآيس كريم</div></div><div class="menu-item-price">5.75 <span>د.أ</span></div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">جامايكا</div><div class="menu-item-desc">ليمون، برتقال، أناناس، رمان</div></div><div class="menu-item-price">4.75 <span>د.أ</span></div></div>
+  </div>
+  <div class="menu-category-title">مشروبات ساخنة</div><div class="menu-grid">
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">قهوة عربية مع تمر</div></div><div class="menu-item-price">8.50 <span>د.أ</span></div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">قهوة أمريكية</div></div><div class="menu-item-price">3.50 <span>د.أ</span></div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">قهوة تركية</div></div><div class="menu-item-price">3.00 <span>د.أ</span></div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">إسبريسو سنجل</div></div><div class="menu-item-price">2.80 <span>د.أ</span></div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">إسبريسو دبل</div></div><div class="menu-item-price">3.20 <span>د.أ</span></div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">أمريكانو</div></div><div class="menu-item-price">3.70 <span>د.أ</span></div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">كافيه لاتيه</div></div><div class="menu-item-price">3.60 <span>د.أ</span></div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">سبانيش لاتيه</div></div><div class="menu-item-price">3.75 <span>د.أ</span></div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">أوريو كوفي</div></div><div class="menu-item-price">4.25 <span>د.أ</span></div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">كابتشينو</div></div><div class="menu-item-price">3.85 <span>د.أ</span></div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">فرنش كوفي</div></div><div class="menu-item-price">4.15 <span>د.أ</span></div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">موكا</div></div><div class="menu-item-price">4.10 <span>د.أ</span></div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">هوت شوكلت</div></div><div class="menu-item-price">3.95 <span>د.أ</span></div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">بلاك فورست</div></div><div class="menu-item-price">4.25 <span>د.أ</span></div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">بستاشيو لاتيه</div></div><div class="menu-item-price">4.00 <span>د.أ</span></div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">شاي كرك</div></div><div class="menu-item-price">3.10 <span>د.أ</span></div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">شاي / شاي أخضر / شاي أعشاب</div></div><div class="menu-item-price">2.50 <span>د.أ</span></div></div>
+  </div>
+  <div class="menu-category-title">القهوة الباردة</div><div class="menu-grid">
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">فريانتشينو (كراميل / شوكليت)</div></div><div class="menu-item-price">4.25 <span>د.أ</span></div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">أيس بستاشيو لاتيه</div></div><div class="menu-item-price">4.50 <span>د.أ</span></div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">أيس لاتيه / سبانيش لاتيه</div></div><div class="menu-item-price">3.75 <span>د.أ</span></div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">أيس موكا</div></div><div class="menu-item-price">4.25 <span>د.أ</span></div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">أيس كابتشينو</div></div><div class="menu-item-price">3.75 <span>د.أ</span></div></div>
+  </div>
+  <div class="menu-category-title">موكتيل</div><div class="menu-grid">
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">موهيتو كلاسيكي</div></div><div class="menu-item-price">4.75</div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">موهيتو ميكس بري</div></div><div class="menu-item-price">5.25</div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">موهيتو موجي</div></div><div class="menu-item-price">5.25</div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">موهيتو فراولة</div></div><div class="menu-item-price">5.25</div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">موهيتو حزوره</div></div><div class="menu-item-price">5.50</div></div>
+  </div>
+  <div class="menu-category-title">ميلك شيك</div><div class="menu-grid">
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">عربية</div></div><div class="menu-item-price">4.90</div></div><div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">فانيلا</div></div><div class="menu-item-price">4.50</div></div><div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">فراولة</div></div><div class="menu-item-price">4.90</div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">شوكليت</div></div><div class="menu-item-price">4.90</div></div><div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">أوريو</div></div><div class="menu-item-price">4.90</div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">كروكان</div></div><div class="menu-item-price">4.90</div></div><div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">سنيكرز</div></div><div class="menu-item-price">4.90</div></div><div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">تشيز كيك</div></div><div class="menu-item-price">4.90</div></div>
+  </div>
+  <div class="menu-category-title">مشروبات غازية</div><div class="menu-grid">
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">بيبسي / دايت</div></div><div class="menu-item-price">1.90</div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">سفن أب / دايت</div></div><div class="menu-item-price">1.90</div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">ريد بول</div></div><div class="menu-item-price">3.25</div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">باريكان (كلاسيكي - تفاح - فراولة)</div></div><div class="menu-item-price">2.50</div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">مياه غازية بيريه</div></div><div class="menu-item-price">3.25</div></div>
+    <div class="menu-item"><div class="menu-item-info"><div class="menu-item-name">مياه معدنية</div></div><div class="menu-item-price">1.10</div></div>
+  </div>
+</div>
+<p class="tax-note">✱ جميع الأسعار بالدينار الأردني وتخضع لضريبة 16%</p>
+</div></section>
+
+<!-- Testimonials -->
+<section class="section testimonials" id="testimonials"><div class="container"><div style="text-align:center" class="reveal"><div class="section-label">ما يقوله ضيوفنا</div><h2 class="section-title">آراء <span>عملائنا</span></h2><div class="divider" style="margin:0.8rem auto"></div></div><div class="testimonials-grid"><div class="testimonial-card"><div class="stars">★★★★★</div><p class="testimonial-text">تجربة رائعة! الأكل لذيذ جداً والخدمة ممتازة. أنصح بفخارة حزوره الخاصة.</p><div class="testimonial-author">أحمد الرشيد</div></div><div class="testimonial-card"><div class="stars">★★★★★</div><p class="testimonial-text">من أفضل المطاعم في البوليفارد. المقلوبة والمنسف لا يُنسيان. الكمية كبيرة والسعر مناسب.</p><div class="testimonial-author">سارة العمري</div></div><div class="testimonial-card"><div class="stars">★★★★★</div><p class="testimonial-text">برجر حزوره تحفة. الطاقم محترف وسأعود بالتأكيد.</p><div class="testimonial-author">محمد السيد</div></div></div></div></section>
+
+<!-- Contact -->
+<section class="section contact" id="contact"><div class="container"><div class="contact-grid"><div class="reveal"><div class="section-label">تواصل معنا</div><h2 class="section-title">زورونا <span>اليوم</span></h2><div class="divider"></div><p class="section-subtitle">يسعدنا استقبالكم في مطعم حزوره. للحجز والاستفسار تواصلوا معنا.</p><div class="contact-items"><a href="tel:0770005757" class="contact-item"><div class="contact-icon">📞</div><div><div class="contact-item-label">للحجز والاستفسار</div><div class="contact-item-value">0770005757</div></div></a><div class="contact-item"><div class="contact-icon">📍</div><div><div class="contact-item-label">الموقع</div><div class="contact-item-value">العبدلي – البوليفارد، عمّان</div></div></div><div class="contact-item"><div class="contact-icon">🕐</div><div><div class="contact-item-label">أوقات العمل</div><div class="contact-item-value">يومياً | الغداء والعشاء</div></div></div></div><div class="social-links"><a href="https://www.instagram.com/hazourah_rt/" class="social-btn" target="_blank">📸 Instagram</a><a href="https://www.snapchat.com/@hazourah_rt" class="social-btn" target="_blank">👻 Snapchat</a><a href="https://www.facebook.com/hazourahrestaurant/" class="social-btn" target="_blank">👍 Facebook</a></div></div><div class="reveal"><div class="map-container"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3384.6!2d35.9058!3d31.9647!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x151ca1c11475d1b7%3A0xc9416a102b1342b7!2z2YXYt9i32Ygg2K-YrNmI2LHZhQ!5e0!3m2!1sar!2sjo!4v1684240000000!5m2!1sar!2sjo" allowfullscreen></iframe></div></div></div></div></section>
+
+<footer><div class="footer-logo">حزوره</div><p>الأصالة والذوق يجتمعان في نكهة واحدة</p><p>© 2026 مطعم حزوره · جميع الحقوق محفوظة · العبدلي – البوليفارد، عمّان</p></footer>
+<button class="back-top" id="backTop" onclick="scrollToTop()">↑</button>
+
+<script>
+  // Navbar scroll effect
+  const navbarEl = document.getElementById('navbar');
+  window.addEventListener('scroll', () => { 
+    navbarEl.classList.toggle('scrolled', window.scrollY > 60); 
+    const bt = document.getElementById('backTop'); 
+    if (bt) bt.classList.toggle('show', window.scrollY > 400); 
+  });
+  function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  // Mobile menu toggle
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenuDiv = document.getElementById('mobileMenu');
+  if (hamburger && mobileMenuDiv) {
+    hamburger.addEventListener('click', () => mobileMenuDiv.classList.toggle('open'));
+  }
+  window.closeMobile = () => { if (mobileMenuDiv) mobileMenuDiv.classList.remove('open'); };
+  // Menu Tabs FIX (fully functional)
+  const tabs = document.querySelectorAll('.tab-btn');
+  const panelsList = document.querySelectorAll('.menu-panel');
+  function activateTab(tabId) {
+    panelsList.forEach(panel => panel.classList.remove('active'));
+    const activePanel = document.getElementById('tab-' + tabId);
+    if (activePanel) activePanel.classList.add('active');
+    tabs.forEach(btn => {
+      if (btn.getAttribute('data-tab') === tabId) btn.classList.add('active');
+      else btn.classList.remove('active');
+    });
+  }
+  tabs.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const tabId = btn.getAttribute('data-tab');
+      if (tabId) activateTab(tabId);
+    });
+  });
+  // Ensure first tab is active on load
+  const firstActive = document.querySelector('.tab-btn.active');
+  if (firstActive) activateTab(firstActive.getAttribute('data-tab'));
+  // Scroll reveal observer
+  const observer = new IntersectionObserver((entries) => { 
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }); 
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  // Small delay to fix any initial panel display
+  setTimeout(() => { if (firstActive) activateTab(firstActive.getAttribute('data-tab')); }, 10);
+</script>
+</body>
+</html>
